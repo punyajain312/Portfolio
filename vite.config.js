@@ -1,9 +1,9 @@
-import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   plugins: [react()],
-  define: {
-    'process.env.NODE_ENV': JSON.stringify(mode),
-  },
-}))
+  // Relative asset paths, so the build works at a domain root and also under
+  // a sub-path such as username.github.io/Portfolio/.
+  base: './',
+})
