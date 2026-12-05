@@ -4,17 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: 'var(--paper)',
-        ink: 'var(--ink)',
-        soft: 'var(--soft)',
+        bg: 'var(--bg)',
+        text: 'var(--text)',
+        heading: 'var(--heading)',
+        muted: 'var(--muted)',
         rule: 'var(--rule)',
-        signal: 'var(--signal)',
-        field: 'var(--field)',
-        'on-field': 'var(--on-field)',
-        'on-field-soft': 'var(--on-field-soft)',
+        hover: 'var(--hover)',
+        accent: 'var(--accent)',
+        'tag-bg': 'var(--tag-bg)',
+        'tag-text': 'var(--tag-text)',
       },
       fontFamily: {
-        sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
       },
     },
   },
