@@ -3,19 +3,21 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      screens: {
+        // wide and tall enough for the scroll hint under the hero buttons
+        tall: { raw: '(min-width: 768px) and (min-height: 760px)' },
+      },
       colors: {
         bg: 'var(--bg)',
         text: 'var(--text)',
-        heading: 'var(--heading)',
         muted: 'var(--muted)',
-        rule: 'var(--rule)',
-        hover: 'var(--hover)',
-        accent: 'var(--accent)',
-        'tag-bg': 'var(--tag-bg)',
-        'tag-text': 'var(--tag-text)',
+        faint: 'var(--faint)',
+        line: 'var(--line)',
       },
       fontFamily: {
         sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Sora Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
       },
     },
   },

@@ -15,6 +15,29 @@ export const person = {
   ],
 }
 
+// The hero's typing line: "building systems that …". Each one is true of
+// the work below.
+export const phrases = [
+  'power legally binding eSign.',
+  'never store the same file twice.',
+  'answer with the page they came from.',
+  'survive a retried step without double-sending.',
+]
+
+// Counted up when they scroll into view. value is the number; the rest is
+// how it is written.
+export const stats = [
+  { value: 2, suffix: '', label: 'live projects' },
+  { value: 250, suffix: '+', label: 'LeetCode problems solved' },
+  { value: 8.73, decimals: 2, label: 'CGPA at VIT Vellore' },
+  { value: 94, suffix: '%', label: 'top-1 retrieval accuracy in DocQA' },
+]
+
+export const stack = [
+  'Python', 'Go', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Temporal', 'Qdrant', 'WebSockets',
+  'Docker', 'AWS S3', 'GitHub Actions', 'React', 'TypeScript', 'ONNX Runtime', 'Java', 'SQL',
+]
+
 // Paragraphs of the About section. Parts in `strong` are set brighter.
 export const about = [
   [
