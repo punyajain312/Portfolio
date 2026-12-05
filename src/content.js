@@ -82,9 +82,10 @@ export const projects = [
   {
     name: 'RAG DocQA',
     description:
-      'Ask questions of your PDFs and get answers drawn only from them, with the page each came from. Two-stage retrieval (dense search, then a cross-encoder reranker), re-uploads that replace instead of duplicating, and RAGAS and DeepEval thresholds as a test suite.',
-    stack: ['Python', 'FastAPI', 'Qdrant', 'sentence-transformers'],
+      'Ask questions of PDFs and get answers drawn only from them, with the page each came from, or a refusal when the documents don\u2019t say. A cross-encoder reranker, chosen by measuring four candidates on a 53-question test set, lifts first-result accuracy on paraphrased questions from 67% to 94%. CI runs the container at the free host\u2019s 512 MB limit, which caught a reranker that ran out of memory.',
+    stack: ['Python', 'FastAPI', 'Qdrant', 'ONNX Runtime', 'Groq'],
     href: 'https://github.com/punyajain312/RAG_DocsQA',
+    demo: 'https://rag-docqa-3avp.onrender.com',
   },
   {
     name: 'DataDo.me',

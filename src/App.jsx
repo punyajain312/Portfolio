@@ -211,6 +211,12 @@ export default function App() {
                   <div className="mt-2">
                     <Stack items={p.stack} />
                   </div>
+                  {p.demo && (
+                    <p className="mt-3 text-sm">
+                      <Out href={p.demo}>Try the live demo</Out>
+                      <span className="text-soft"> (free server, may take a minute to wake)</span>
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
