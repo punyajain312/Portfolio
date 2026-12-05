@@ -13,6 +13,8 @@ export default {
         muted: 'var(--muted)',
         faint: 'var(--faint)',
         line: 'var(--line)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        accent2: 'rgb(var(--accent2) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],

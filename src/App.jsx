@@ -55,7 +55,7 @@ function Nav() {
             {item.label}
           </a>
         ))}
-        <a href={`mailto:${person.email}`} className="btn-glow ml-1 rounded-full px-4 py-2 text-sm font-medium text-white sm:hidden">
+        <a href={`mailto:${person.email}`} className="btn-glow ml-1 rounded-full px-4 py-2 text-sm font-medium sm:hidden">
           Email me
         </a>
       </nav>
@@ -66,7 +66,7 @@ function Nav() {
 function SectionHeading({ label, title, lead }) {
   return (
     <Reveal className="mb-12 max-w-2xl md:mb-16">
-      <p className="font-mono text-sm text-cyan-300/80">{label}</p>
+      <p className="font-mono text-sm text-accent/80">{label}</p>
       <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-gradient md:text-5xl">{title}</h2>
       {lead && <p className="mt-4 text-lg leading-relaxed text-muted">{lead}</p>}
     </Reveal>
@@ -100,7 +100,7 @@ function Hero() {
     <section id="top" className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-5 pb-20 pt-32 text-center md:px-8">
       {/* The drift animation sets transform, so centring lives on a wrapper. */}
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[42%] -z-10 h-[26rem] w-[min(60rem,95vw)] -translate-x-1/2 -translate-y-1/2">
-        <div className="orb size-full rounded-full bg-[radial-gradient(ellipse_at_center,rgb(99_102_241/0.32),rgb(168_85_247/0.14)_45%,transparent_70%)]" />
+        <div className="orb glow-hero size-full rounded-full" />
       </div>
       <motion.p
         initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -133,7 +133,7 @@ function Hero() {
         transition={{ duration: 0.8, delay: 0.75 }}
         className="mt-6 min-h-[3.5em] max-w-2xl font-mono text-base text-muted md:min-h-0 md:text-lg"
       >
-        <span className="text-cyan-300">&gt;</span> building systems that <Typewriter phrases={phrases} />
+        <span className="text-accent">&gt;</span> building systems that <Typewriter phrases={phrases} />
       </motion.p>
 
       <motion.div
@@ -142,7 +142,7 @@ function Hero() {
         transition={{ duration: 0.7, delay: 0.95 }}
         className="mt-10 flex flex-wrap items-center justify-center gap-4"
       >
-        <a href="#projects" className="btn-glow rounded-full px-7 py-3.5 font-medium text-white transition">
+        <a href="#projects" className="btn-glow rounded-full px-7 py-3.5 font-medium">
           View my work
         </a>
         <a href="#contact" className="glass rounded-full px-7 py-3.5 font-medium text-text transition hover:bg-white/10">
@@ -159,7 +159,7 @@ function Hero() {
         Scroll
         <span className="relative h-10 w-px overflow-hidden bg-line">
           <motion.span
-            className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent to-cyan-300"
+            className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent to-accent"
             animate={reduce ? undefined : { y: ['-100%', '200%'] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -207,14 +207,14 @@ function About() {
           ))}
         </Reveal>
         <Reveal delay={0.15} className="glass h-fit rounded-2xl p-6">
-          <p className="font-mono text-sm text-cyan-300/80">now</p>
+          <p className="font-mono text-sm text-accent/80">now</p>
           <p className="mt-2 font-display text-xl font-semibold">Software Developer, SurePass</p>
           <p className="mt-2 leading-relaxed text-muted">
             Contract lifecycle on Temporal, real-time editing over WebSockets, and liveness and face-match checks in the Aadhaar
             eSign flow.
           </p>
           <div className="my-5 h-px bg-line" />
-          <p className="font-mono text-sm text-cyan-300/80">outside work</p>
+          <p className="font-mono text-sm text-accent/80">outside work</p>
           <p className="mt-2 leading-relaxed text-muted">Go, Postgres, and measuring things before trusting them.</p>
         </Reveal>
       </div>
@@ -242,7 +242,7 @@ function ProjectCard({ project, index }) {
           <ul className="mt-5 space-y-2.5 text-sm leading-relaxed">
             {project.highlights.map((h) => (
               <li key={h} className="flex gap-3">
-                <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-300" aria-hidden="true" />
+                <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <span className="text-text">{h}</span>
               </li>
             ))}
@@ -257,7 +257,7 @@ function ProjectCard({ project, index }) {
         </ul>
         <div className="mt-auto flex flex-wrap gap-3 pt-7">
           {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer" className="btn-glow inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium text-white">
+            <a href={project.demo} target="_blank" rel="noreferrer" className="btn-glow inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium">
               Live demo <ArrowUpRight />
             </a>
           )}
@@ -305,19 +305,19 @@ function Experience() {
         <motion.div
           aria-hidden="true"
           style={{ scaleY: reduce ? 1 : fill }}
-          className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gradient-to-b from-indigo-400 via-violet-400 to-cyan-300 shadow-[0_0_12px_rgb(129_140_248/0.8)] md:left-[11.5rem]"
+          className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gradient-to-b from-accent to-accent2 shadow-[0_0_12px_rgb(var(--accent)/0.6)] md:left-[11.5rem]"
         />
         <ol className="space-y-12">
           {entries.map((job, i) => (
             <Reveal as="li" key={job.company} delay={0.05 * i} className="relative grid gap-2 pl-10 md:grid-cols-[11.5rem_1fr] md:gap-0 md:pl-0">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1.5 size-[15px] rounded-full border-2 border-indigo-300 bg-bg shadow-[0_0_14px_rgb(129_140_248/0.9)] md:left-[calc(11.5rem-7px)]"
+                className="absolute left-0 top-1.5 size-[15px] rounded-full border-2 border-accent bg-bg shadow-[0_0_14px_rgb(var(--accent)/0.7)] md:left-[calc(11.5rem-7px)]"
               />
               <p className="pt-0.5 font-mono text-sm text-muted md:pr-8 md:text-right">{job.dates}</p>
               <div className="glass rounded-2xl p-6 md:ml-8">
                 <h3 className="font-display text-xl font-semibold">{job.company}</h3>
-                <p className="mt-0.5 text-sm text-cyan-300/80">{job.title}</p>
+                <p className="mt-0.5 text-sm text-accent/80">{job.title}</p>
                 <ul className="mt-4 space-y-2.5 leading-relaxed text-muted">
                   {job.points.map((point) => (
                     <li key={point}>{point}</li>
@@ -348,16 +348,16 @@ function Contact() {
         <TiltCard className="relative overflow-hidden px-6 py-16 text-center md:px-16 md:py-24">
           <div
             aria-hidden="true"
-            className="absolute -top-40 left-1/2 -z-10 size-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(124_58_237/0.35),transparent_65%)]"
+            className="absolute -top-40 left-1/2 -z-10 size-[34rem] -translate-x-1/2 glow-contact rounded-full"
           />
-          <p className="font-mono text-sm text-cyan-300/80">// contact</p>
+          <p className="font-mono text-sm text-accent/80">// contact</p>
           <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-gradient md:text-6xl">
             Let’s build something reliable.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">
             Backend work on payments, identity or infrastructure? I’d like to hear about it. Email is the fastest way to reach me.
           </p>
-          <a href={`mailto:${person.email}`} className="btn-glow mt-9 inline-flex max-w-full break-all rounded-full px-8 py-4 font-medium text-white">
+          <a href={`mailto:${person.email}`} className="btn-glow mt-9 inline-flex max-w-full break-all rounded-full px-8 py-4 font-medium">
             {person.email}
           </a>
           <div className="mt-8 flex justify-center">
@@ -366,6 +366,47 @@ function Contact() {
         </TiltCard>
       </Reveal>
     </section>
+  )
+}
+
+// Temporary: lets the four candidate themes be compared on the live page.
+// Remove once one is chosen, and set it as the default in index.css.
+const THEMES = [
+  { id: 'silver', label: 'Silver', swatch: '#e8e8ec' },
+  { id: 'blue', label: 'Midnight blue', swatch: '#3b82f6' },
+  { id: 'amber', label: 'Amber', swatch: '#fbbf24' },
+  { id: 'emerald', label: 'Emerald', swatch: '#34d399' },
+]
+
+function ThemePicker() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'silver')
+  const choose = (id) => {
+    document.documentElement.dataset.theme = id
+    const url = new URL(location.href)
+    url.searchParams.set('theme', id)
+    history.replaceState(null, '', url)
+    setTheme(id)
+  }
+  return (
+    <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+      <div role="group" aria-label="Preview a colour theme" className="glass flex items-center gap-1 rounded-full p-1.5 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.9)]">
+        <span className="hidden px-3 text-xs text-muted sm:block">Theme</span>
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={theme === t.id}
+            onClick={() => choose(t.id)}
+            className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors ${
+              theme === t.id ? 'bg-white/10 text-text' : 'text-muted hover:text-text'
+            }`}
+          >
+            <span className="size-3 rounded-full ring-1 ring-white/20" style={{ background: t.swatch }} />
+            <span className="hidden sm:inline">{t.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -380,6 +421,7 @@ export default function App() {
       </a>
       <Background />
       <Nav />
+      <ThemePicker />
       <main>
         <Hero />
         <Stats />

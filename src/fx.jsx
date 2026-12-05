@@ -27,7 +27,7 @@ export function Background() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="bg-glow orb absolute -inset-[10%]" />
-      <div className="orb orb-2 absolute -right-40 top-1/3 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(34_211_238/0.10),transparent_65%)]" />
+      <div className="orb orb-2 absolute -right-40 top-1/3 size-[36rem] glow-side rounded-full" />
       <div className="bg-grid absolute inset-0" />
       <div ref={ref} className="bg-spotlight absolute inset-0" />
     </div>
@@ -101,7 +101,7 @@ export function Typewriter({ phrases }) {
   return (
     <span>
       <span className="text-text">{text}</span>
-      <span className="caret ml-0.5 inline-block h-[1.1em] w-[0.55ch] translate-y-[0.18em] bg-cyan-300/90" aria-hidden="true" />
+      <span className="caret ml-0.5 inline-block h-[1.1em] w-[0.55ch] translate-y-[0.18em] bg-accent" aria-hidden="true" />
     </span>
   )
 }

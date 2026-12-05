@@ -6,22 +6,118 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/*
+  Themes. Every colour on the page comes from these variables, so a theme
+  is one block. <html data-theme="..."> picks it; silver is the default.
+  --accent and --accent2 are "r g b" triplets so Tailwind can add opacity
+  (text-accent/80); the rest are complete colours.
+*/
+:root,
+[data-theme='silver'] {
   color-scheme: dark;
-  --bg: #05060a;
-  --text: #e7e9f0;
-  --muted: #9097a8;
-  --faint: #5d6474;
+  --bg: #08080a;
+  --text: #ededef;
+  --muted: #9b9ba3;
+  --faint: #5c5c64;
   --line: rgb(255 255 255 / 0.08);
-  --glass: rgb(255 255 255 / 0.035);
-  --indigo: #6366f1;
-  --violet: #a855f7;
-  --cyan: #22d3ee;
+  --glass: rgb(255 255 255 / 0.03);
+  --accent: 232 232 236;
+  --accent2: 140 140 150;
+  --glow-a: rgb(255 255 255 / 0.09);
+  --glow-b: rgb(205 205 225 / 0.06);
+  --glow-c: rgb(255 255 255 / 0.04);
+  --glow-hero: rgb(255 255 255 / 0.10);
+  --glow-hero-2: rgb(255 255 255 / 0.03);
+  --spot: rgb(255 255 255 / 0.05);
+  --edge: rgb(255 255 255 / 0.75);
+  --edge-2: rgb(255 255 255 / 0.15);
+  --btn-bg: #f2f2f3;
+  --btn-text: #0a0a0b;
+  --btn-glow: rgb(255 255 255 / 0.22);
+  --title-to: #8d8d96;
+  --role-from: #ffffff;
+  --role-to: #a1a1aa;
+}
+
+[data-theme='blue'] {
+  --bg: #05070d;
+  --text: #e8ecf4;
+  --muted: #8e98ad;
+  --faint: #59627a;
+  --line: rgb(148 163 214 / 0.10);
+  --glass: rgb(148 163 214 / 0.04);
+  --accent: 96 165 250;
+  --accent2: 56 189 248;
+  --glow-a: rgb(37 99 235 / 0.40);
+  --glow-b: rgb(14 165 233 / 0.18);
+  --glow-c: rgb(37 99 235 / 0.12);
+  --glow-hero: rgb(59 130 246 / 0.30);
+  --glow-hero-2: rgb(14 165 233 / 0.10);
+  --spot: rgb(59 130 246 / 0.10);
+  --edge: rgb(96 165 250 / 0.9);
+  --edge-2: rgb(56 189 248 / 0.3);
+  --btn-bg: #3b82f6;
+  --btn-text: #ffffff;
+  --btn-glow: rgb(59 130 246 / 0.6);
+  --title-to: #9fb0cf;
+  --role-from: #93c5fd;
+  --role-to: #38bdf8;
+}
+
+[data-theme='amber'] {
+  --bg: #0b0907;
+  --text: #f3eee7;
+  --muted: #a39a8e;
+  --faint: #6b6359;
+  --line: rgb(255 230 200 / 0.08);
+  --glass: rgb(255 230 200 / 0.03);
+  --accent: 251 191 36;
+  --accent2: 245 158 11;
+  --glow-a: rgb(245 158 11 / 0.24);
+  --glow-b: rgb(234 88 12 / 0.13);
+  --glow-c: rgb(245 158 11 / 0.08);
+  --glow-hero: rgb(245 158 11 / 0.20);
+  --glow-hero-2: rgb(234 88 12 / 0.08);
+  --spot: rgb(245 158 11 / 0.07);
+  --edge: rgb(251 191 36 / 0.85);
+  --edge-2: rgb(234 88 12 / 0.3);
+  --btn-bg: #fbbf24;
+  --btn-text: #1a1206;
+  --btn-glow: rgb(245 158 11 / 0.45);
+  --title-to: #b8ab98;
+  --role-from: #fcd34d;
+  --role-to: #f59e0b;
+}
+
+[data-theme='emerald'] {
+  --bg: #050a08;
+  --text: #e6efea;
+  --muted: #8ea39a;
+  --faint: #58695f;
+  --line: rgb(180 255 220 / 0.08);
+  --glass: rgb(180 255 220 / 0.03);
+  --accent: 52 211 153;
+  --accent2: 45 212 191;
+  --glow-a: rgb(16 185 129 / 0.24);
+  --glow-b: rgb(20 184 166 / 0.13);
+  --glow-c: rgb(16 185 129 / 0.08);
+  --glow-hero: rgb(16 185 129 / 0.20);
+  --glow-hero-2: rgb(20 184 166 / 0.08);
+  --spot: rgb(16 185 129 / 0.07);
+  --edge: rgb(52 211 153 / 0.85);
+  --edge-2: rgb(45 212 191 / 0.3);
+  --btn-bg: #34d399;
+  --btn-text: #04130d;
+  --btn-glow: rgb(16 185 129 / 0.45);
+  --title-to: #9fb8ad;
+  --role-from: #6ee7b7;
+  --role-to: #2dd4bf;
 }
 
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  transition: background-color 0.4s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,33 +136,42 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: rgb(99 102 241 / 0.45);
+  background: rgb(var(--accent) / 0.35);
   color: #fff;
 }
 
 /* ---- background: glows, a fading grid, and a light under the cursor ---- */
 .bg-glow {
   background:
-    radial-gradient(46rem 32rem at 18% -2%, rgb(99 102 241 / 0.42), transparent 70%),
-    radial-gradient(40rem 30rem at 86% 6%, rgb(168 85 247 / 0.32), transparent 70%),
-    radial-gradient(50rem 32rem at 50% 108%, rgb(34 211 238 / 0.14), transparent 70%);
+    radial-gradient(46rem 32rem at 18% -2%, var(--glow-a), transparent 70%),
+    radial-gradient(40rem 30rem at 86% 6%, var(--glow-b), transparent 70%),
+    radial-gradient(50rem 32rem at 50% 108%, var(--glow-c), transparent 70%);
 }
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 75%);
 }
 .bg-spotlight {
-  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 20%), rgb(99 102 241 / 0.10), transparent 60%);
+  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 20%), var(--spot), transparent 60%);
+}
+.glow-hero {
+  background: radial-gradient(ellipse at center, var(--glow-hero), var(--glow-hero-2) 45%, transparent 70%);
+}
+.glow-side {
+  background: radial-gradient(circle, var(--glow-c), transparent 65%);
+}
+.glow-contact {
+  background: radial-gradient(circle, var(--glow-hero), transparent 65%);
 }
 .orb {
   animation: drift 18s ease-in-out infinite alternate;
@@ -82,13 +187,13 @@ body {
 
 /* ---- text and surfaces ---- */
 .text-gradient {
-  background: linear-gradient(180deg, #ffffff 20%, #a9b0c4 100%);
+  background: linear-gradient(180deg, #ffffff 25%, var(--title-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .text-accent-gradient {
-  background: linear-gradient(90deg, var(--indigo), var(--violet) 50%, var(--cyan));
+  background: linear-gradient(90deg, var(--role-from), var(--role-to));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -111,7 +216,7 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(22rem circle at var(--cx, 50%) var(--cy, 0%), rgb(129 140 248 / 0.9), rgb(34 211 238 / 0.35) 35%, transparent 65%);
+  background: radial-gradient(22rem circle at var(--cx, 50%) var(--cy, 0%), var(--edge), var(--edge-2) 35%, transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -123,12 +228,16 @@ body {
   opacity: 1;
 }
 
+/* the main button: flat colour, lit from below */
 .btn-glow {
-  background: linear-gradient(90deg, var(--indigo), var(--violet));
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset, 0 10px 30px -10px rgb(124 58 237 / 0.7);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: 0 10px 30px -12px var(--btn-glow);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 .btn-glow:hover {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15) inset, 0 14px 40px -10px rgb(124 58 237 / 0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px -10px var(--btn-glow);
 }
 
 /* the endless stack strip */
@@ -156,5 +265,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .orb, .marquee-track, .caret {
     animation: none;
+  }
+  html {
+    transition: none;
   }
 }
