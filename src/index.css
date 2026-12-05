@@ -1,29 +1,35 @@
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/archivo/wdth.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* A resume is read, so the page is set like a document: white paper, dark
-   ink, one accent used only for things you can act on. */
+/*
+  One family, Archivo, used at two widths: expanded and heavy for headings,
+  normal for reading. One colour, ballpoint blue (the ink of a signature),
+  for the opening block and for the evidence behind each claim.
+*/
 :root {
   --paper: #ffffff;
-  --ink: #16181d;
-  --soft: #5a6170;
-  --rule: #e5e7eb;
-  --wash: #f6f7f8;
-  --accent: #d2410c;
+  --ink: #121826;
+  --soft: #5b6472;
+  --rule: #e3e6eb;
+  --signal: #2340c9;
+  --field: #2340c9;
+  --on-field: #ffffff;
+  --on-field-soft: #d5dcff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #101216;
-    --ink: #eceef2;
-    --soft: #a0a7b4;
-    --rule: #262a31;
-    --wash: #181b20;
-    --accent: #ff8a4c;
+    --paper: #0e1320;
+    --ink: #e8ebf2;
+    --soft: #9aa3b5;
+    --rule: #232a3a;
+    --signal: #93a6ff;
+    --field: #2340c9;
+    --on-field: #ffffff;
+    --on-field-soft: #d5dcff;
   }
 }
 
@@ -41,17 +47,29 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Headings run wide; the width is the point of the type, so it is a class. */
+.wide {
+  font-stretch: 125%;
+}
+.semiwide {
+  font-stretch: 112%;
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
+}
+.on-field :focus-visible {
+  outline-color: var(--on-field);
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--signal);
   color: #fff;
 }

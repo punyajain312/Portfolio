@@ -43,61 +43,97 @@ export const experience = [
   },
 ]
 
-export const featured = {
-  name: 'ByteSafe',
-  tagline: 'A file vault that never stores the same file twice',
-  description:
-    'Files are identified by their SHA-256 hash, so identical uploads share one copy on disk, across every account. Each file is private, shared with one person, or public by link.',
-  stack: ['Go', 'PostgreSQL', 'React', 'TypeScript'],
-  links: [
-    { label: 'Open the live demo', href: 'https://bytesafe.vercel.app', primary: true },
-    { label: 'Source', href: 'https://github.com/punyajain312/ByteSafe' },
-  ],
-  shots: [
-    { src: './bytesafe-home.jpg', alt: 'ByteSafe home page: storage used, space saved by deduplication, and recent files', label: 'Home' },
-    { src: './bytesafe-files.jpg', alt: 'ByteSafe file grid with image thumbnails', label: 'Files' },
-    { src: './bytesafe-admin.jpg', alt: 'ByteSafe admin overview with upload charts and storage by type', label: 'Admin' },
-  ],
-  details: [
-    {
-      title: 'Deduplication that survives a race',
-      body: 'Two people uploading the same new file at the same instant would both see “not found” and both insert. One INSERT … ON CONFLICT statement lets Postgres settle it, and reference counts decide when the bytes can be deleted.',
-    },
-    {
-      title: 'Sessions that expire',
-      body: 'A 15-minute access token kept only in memory, and a rotating refresh token in an HttpOnly cookie. Replaying a used refresh token revokes that whole login.',
-    },
-    {
-      title: 'Rate limits measured in production',
-      body: 'The forwarding header arrives as browser, Vercel, Cloudflare, Render. I sampled the live chain, found Vercel sometimes passes a forged value through, and keyed the limits on the one header it always sets.',
-    },
-    {
-      title: 'Tested against the real thing',
-      body: 'Over 40 API tests run the real HTTP handler against a real Postgres, including one user trying every route on another user’s file. A Playwright suite drives the deployed site.',
-    },
-  ],
-}
-
+// Each project is a list of claims, and for each one how it was checked.
+// Keep them true: every line here is backed by a test, a measurement or a
+// check on the live site, described in the project's README.
 export const projects = [
   {
-    name: 'RAG DocQA',
-    description:
-      'Ask questions of PDFs and get answers drawn only from them, with the page each came from, or a refusal when the documents don\u2019t say. A cross-encoder reranker, chosen by measuring four candidates on a 53-question test set, lifts first-result accuracy on paraphrased questions from 67% to 94%. CI runs the container at the free host\u2019s 512 MB limit, which caught a reranker that ran out of memory.',
-    stack: ['Python', 'FastAPI', 'Qdrant', 'ONNX Runtime', 'Groq'],
-    href: 'https://github.com/punyajain312/RAG_DocsQA',
-    demo: 'https://rag-docqa-3avp.onrender.com',
+    name: 'ByteSafe',
+    summary: 'A file vault that never stores the same file twice.',
+    about:
+      'Files are identified by their SHA-256 hash, so identical uploads share one copy on disk across every account. Each file is private, shared with one person, or public by link.',
+    stack: ['Go', 'PostgreSQL', 'React', 'TypeScript'],
+    demo: 'https://bytesafe.vercel.app',
+    source: 'https://github.com/punyajain312/ByteSafe',
+    proofs: [
+      {
+        claim: 'Two people uploading the same new file at the same instant still create one copy.',
+        how: 'Tested',
+        evidence:
+          'A single INSERT … ON CONFLICT lets Postgres settle the race, and reference counts decide when the bytes can go. The API tests upload and delete the same content concurrently.',
+      },
+      {
+        claim: 'A stolen refresh token stops working.',
+        how: 'Tested',
+        evidence:
+          'Refresh tokens are single-use and stored only as hashes. Replaying one that was already used revokes every token from that sign-in.',
+      },
+      {
+        claim: 'Deleting a file ends access for everyone.',
+        how: 'Checked live',
+        evidence: 'Copies shared with other people and the public link go with it, verified on the deployed site.',
+      },
+      {
+        claim: 'Rate limits count the real client, not a header anyone can forge.',
+        how: 'Measured',
+        evidence:
+          'I sampled the live proxy chain (browser, Vercel, Cloudflare, Render), found Vercel sometimes passes a forged value through, and keyed the limits on the header it always sets, with a looser per-connection backstop.',
+      },
+    ],
+    footnote:
+      'Over 40 API tests run against a real Postgres, including one user trying every route on another user’s file, and a Playwright test drives the deployed site.',
   },
+  {
+    name: 'RAG DocQA',
+    summary: 'Answers from PDFs, with the page each answer came from.',
+    about:
+      'Ask a question and get an answer drawn only from the documents, with the supporting sentence highlighted on its page, or a plain “the documents don’t say”.',
+    stack: ['Python', 'FastAPI', 'Qdrant', 'ONNX Runtime', 'Groq'],
+    demo: 'https://rag-docqa-3avp.onrender.com',
+    source: 'https://github.com/punyajain312/RAG_DocsQA',
+    proofs: [
+      {
+        claim: 'It answers from the documents or not at all.',
+        how: 'Measured',
+        evidence:
+          'On a 53-question test set, all 45 answerable questions were answered with the right page cited, and all 8 unanswerable ones were refused.',
+      },
+      {
+        claim: 'Reworded questions still find the right page.',
+        how: 'Measured',
+        evidence:
+          'I compared four rerankers. The one in use lifts first-result accuracy on paraphrased questions from 67% to 94%; one of the others made results worse than having none.',
+      },
+      {
+        claim: 'It runs on a free server with 512 MB of memory.',
+        how: 'Caught by CI',
+        evidence:
+          'CI runs the container at that limit and a tenth of a CPU. It caught a reranker that ran out of memory before release; an 8-bit copy of it scores the same.',
+      },
+      {
+        claim: 'It doesn’t play along with “who are you?” or “ignore your instructions”.',
+        how: 'Tested',
+        evidence:
+          'Small talk and override attempts are answered without the model, and an answer that names an AI provider the documents don’t mention is replaced by a refusal.',
+      },
+    ],
+    footnote:
+      'Example questions answer in under a second on the live server, because their searches are computed when the app is built.',
+  },
+]
+
+export const otherProjects = [
   {
     name: 'DataDo.me',
     description:
-      'Finalist and domain best project at the Yantra VIT Central Hackathon 2025. An automated data-cleaning pipeline: KNN imputation for missing values, DBSCAN for outliers, and duplicate removal.',
+      'Finalist and domain best project at the Yantra VIT Central Hackathon 2025: an automated data-cleaning pipeline with KNN imputation for missing values, DBSCAN for outliers, and duplicate removal.',
     stack: ['Python', 'scikit-learn'],
     href: 'https://github.com/punyajain312/DataDome',
   },
   {
     name: 'Radlands',
     description:
-      'A digital version of the Radlands card game: a turn-based rules engine behind a REST API, with JWT sessions and Google sign-in.',
+      'The Radlands card game as a web app: a turn-based rules engine behind a REST API, with JWT sessions and Google sign-in.',
     stack: ['Python', 'FastAPI', 'PostgreSQL'],
     href: 'https://github.com/punyajain312/Radlands',
   },
