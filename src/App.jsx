@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
-import { about, education, experience, person, phrases, projects, stack, stats } from './content.js'
+import { about, contact, education, experience, person, phrases, projects, stack, stats } from './content.js'
 import { ArrowUpRight, Background, BrandIcon, CountUp, Marquee, Reveal, TiltCard, Typewriter, useFontReady, WordsIn } from './fx.jsx'
 
 const NAV = [
@@ -114,7 +114,7 @@ function Hero() {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
           <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
         </span>
-        Building eSign at SurePass Technologies
+        Currently at SurePass Technologies
       </motion.p>
 
       <h1 className="mt-7 font-display text-[clamp(3.2rem,10vw,8rem)] font-semibold leading-[0.95] tracking-tight">
@@ -135,7 +135,7 @@ function Hero() {
         transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mt-6 min-h-[3.5em] max-w-2xl font-mono text-base text-muted md:min-h-0 md:text-lg"
       >
-        <span className="text-accent">&gt;</span> building systems that <Typewriter phrases={phrases} />
+        <span className="text-accent">&gt;</span> building <Typewriter phrases={phrases} />
       </motion.p>
 
       <motion.div
@@ -180,7 +180,8 @@ function Stats() {
             <p className="font-display text-3xl font-semibold text-gradient md:text-4xl">
               <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
             </p>
-            <p className="mt-1 text-sm text-muted">{s.label}</p>
+            <p className="mt-1 text-sm text-text">{s.label}</p>
+            <p className="mt-0.5 text-xs text-faint">{s.source}</p>
           </Reveal>
         ))}
       </ul>
@@ -191,33 +192,31 @@ function Stats() {
 function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
-      <SectionHeading title="Backend work where correctness matters." />
-      <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
-        <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
-          {about.map((parts, i) => (
-            <p key={i}>
-              {parts.map((part, j) =>
-                typeof part === 'string' ? (
-                  <span key={j}>{part}</span>
-                ) : (
-                  <span key={j} className="font-medium text-text">
-                    {part.strong}
-                  </span>
-                ),
-              )}
-            </p>
-          ))}
+      <SectionHeading title="About" />
+      <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:gap-16">
+        <Reveal className="space-y-4 text-lg leading-relaxed text-muted md:text-xl">
+          <p>
+            {about.intro.map((part, i) =>
+              typeof part === 'string' ? (
+                <span key={i}>{part}</span>
+              ) : (
+                <span key={i} className="font-medium text-text">
+                  {part.strong}
+                </span>
+              ),
+            )}
+          </p>
+          <p>{about.more}</p>
         </Reveal>
         <Reveal delay={0.15} className="glass h-fit rounded-2xl p-6">
-          <p className="text-sm font-medium text-accent">Now</p>
-          <p className="mt-2 font-display text-xl font-semibold">Software Developer, SurePass</p>
-          <p className="mt-2 leading-relaxed text-muted">
-            Contract lifecycle on Temporal, real-time editing over WebSockets, and liveness and face-match checks in the Aadhaar
-            eSign flow.
-          </p>
-          <div className="my-5 h-px bg-line" />
-          <p className="text-sm font-medium text-accent">Outside work</p>
-          <p className="mt-2 leading-relaxed text-muted">Go, Postgres, and measuring things before trusting them.</p>
+          <dl className="divide-y divide-[var(--line)]">
+            {about.facts.map((f) => (
+              <div key={f.label} className="flex items-baseline justify-between gap-6 py-3 first:pt-0 last:pb-0">
+                <dt className="text-sm text-faint">{f.label}</dt>
+                <dd className="text-right text-sm text-text">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
       <Reveal delay={0.1} className="mt-12">
@@ -275,10 +274,7 @@ function ProjectCard({ project, index }) {
 function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
-      <SectionHeading
-        title="Things I’ve built."
-        lead="Two are live, and every highlight below is backed by a test or a measurement in the project’s README."
-      />
+      <SectionHeading title="Projects" />
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (
           <ProjectCard key={p.name} project={p} index={i} />
@@ -300,7 +296,7 @@ function Experience() {
 
   return (
     <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
-      <SectionHeading title="Where I’ve worked." />
+      <SectionHeading title="Experience" />
       <div ref={ref} className="relative">
         <div className="absolute bottom-2 left-[7px] top-2 w-px bg-line md:left-[11.5rem]" aria-hidden="true" />
         <motion.div
@@ -352,10 +348,10 @@ function Contact() {
             className="absolute -top-40 left-1/2 -z-10 size-[34rem] -translate-x-1/2 glow-contact rounded-full"
           />
           <h2 className="mx-auto max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-gradient md:text-6xl">
-            Let’s build something reliable.
+            {contact.title}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            Backend work on payments, identity or infrastructure? I’d like to hear about it. Email is the fastest way to reach me.
+            {contact.text}
           </p>
           <a href={`mailto:${person.email}`} className="btn-glow mt-9 inline-flex max-w-full break-all rounded-full px-8 py-4 font-medium">
             {person.email}
@@ -433,7 +429,7 @@ export default function App() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-faint md:px-8">
           <p>© {new Date().getFullYear()} {person.name}</p>
-          <p>Built with React, Tailwind CSS and Framer Motion</p>
+          <p>Built with React and Framer Motion</p>
         </div>
       </footer>
     </>

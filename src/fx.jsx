@@ -1,7 +1,7 @@
 // The moving parts of the page. Every effect checks prefers-reduced-motion
 // and, when it is set, shows the final state without animating.
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 /** Glows, a grid that fades out, and a soft light under the cursor. */
 export function Background() {
@@ -87,17 +87,19 @@ export function WordsIn({ text, className = '', delay = 0, play = true }) {
   return (
     <span aria-label={text} className="inline-block">
       {words.map((word, i) => (
-        <motion.span
-          key={i}
-          aria-hidden="true"
-          className={`inline-block will-change-transform ${className}`}
-          style={{ marginRight: i < words.length - 1 ? '0.24em' : 0 }}
-          initial={reduce ? false : { opacity: 0, y: 40, scale: 0.96 }}
-          animate={reduce || play ? { opacity: 1, y: 0, scale: 1 } : undefined}
-          transition={{ duration: 1.2, delay: delay + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {word}
-        </motion.span>
+        <Fragment key={i}>
+          <motion.span
+            aria-hidden="true"
+            className={`inline-block will-change-transform ${className}`}
+            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.96 }}
+            animate={reduce || play ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            transition={{ duration: 1.2, delay: delay + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {word}
+          </motion.span>
+          {/* a real space, so copied text and search engines read "Punya Jain" */}
+          {i < words.length - 1 && ' '}
+        </Fragment>
       ))}
     </span>
   )

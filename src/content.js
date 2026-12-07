@@ -1,12 +1,11 @@
 // Everything the page says lives here, so updating the site means editing
-// this one file. Keep it true: every project highlight is backed by a test,
-// a measurement or a check on the live site, described in that project's
-// README.
+// this one file. Two rules: each fact appears once, in the section it belongs
+// to; and every claim must be true and explainable in an interview (project
+// numbers are backed by the READMEs, work numbers by the resume).
 
 export const person = {
   name: 'Punya Jain',
   role: 'Backend Engineer',
-  tagline: 'I build backend systems that need to be correct: digital signatures, identity checks and the APIs around them.',
   email: 'punyajain312@gmail.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/punyajain312', icon: 'github' },
@@ -15,22 +14,15 @@ export const person = {
   ],
 }
 
-// The hero's typing line: "building systems that …". Each one is true of
-// the work below.
-export const phrases = [
-  'power legally binding eSign.',
-  'never store the same file twice.',
-  'answer with the page they came from.',
-  'survive a retried step without double-sending.',
-]
+// The hero's typing line, after "> building ".
+export const phrases = ['eSign contract workflows on Temporal', 'APIs in Python and Go', 'PDF Q&A with page citations']
 
-// Counted up when they scroll into view. The work numbers are the ones on
-// the resume; value is the number, the rest is how it is written.
+// Counted up when they scroll into view.
 export const stats = [
-  { value: 500, suffix: '+', label: 'live payment pipelines built on Superflow, my workflow builder at SurePass' },
-  { value: 300, suffix: '+', label: 'shipping containers tracked by my real-time telemetry pipeline at NEC' },
-  { value: 12, suffix: '+', label: 'REST APIs integrated and tested for a Government of India portal' },
-  { value: 250, suffix: '+', label: 'LeetCode problems solved' },
+  { value: 500, suffix: '+', label: 'live payment pipelines on Superflow', source: 'SurePass' },
+  { value: 300, suffix: '+', label: 'shipping containers tracked in real time', source: 'NEC' },
+  { value: 12, suffix: '+', label: 'REST APIs integrated', source: 'DPIIT' },
+  { value: 250, suffix: '+', label: 'problems solved', source: 'LeetCode' },
 ]
 
 export const stack = [
@@ -38,66 +30,30 @@ export const stack = [
   'Docker', 'AWS S3', 'GitHub Actions', 'React', 'TypeScript', 'ONNX Runtime', 'Java', 'SQL',
 ]
 
-// Paragraphs of the About section. Parts in `strong` are set brighter.
-export const about = [
-  [
-    'I’m a backend engineer at ',
+export const about = {
+  // Parts in `strong` are set brighter.
+  intro: [
+    'I work on SureSign, the eSign platform at ',
     { strong: 'SurePass Technologies' },
-    ', where I build the contract, eSign and identity-verification systems behind legally binding digital signatures: multi-party contract workflows on Temporal, real-time collaborative editing over WebSockets, and the liveness and face-match checks on every signing path.',
+    ': contract workflows, real-time document editing and identity verification.',
   ],
-  [
-    'Outside work I build things to see where they break. ',
-    { strong: 'ByteSafe' },
-    ' is a file vault in Go that stores each file once across all its users, and ',
-    { strong: 'DocQA' },
-    ' answers questions from PDFs and shows the page each answer came from. Both are live, tested and measured, and their READMEs explain every decision.',
+  more: 'Outside work I build and deploy my own projects in Go and Python.',
+  facts: [
+    { label: 'Current', value: 'Software Developer, SurePass' },
+    { label: 'Education', value: 'B.Tech CSE, VIT Vellore, 2026' },
+    { label: 'Languages', value: 'Python, Go, Java, SQL' },
   ],
-  [
-    'I studied Computer Science at VIT Vellore, and I’m happiest on problems where correctness matters: payments, identity and infrastructure.',
-  ],
-]
-
-export const experience = [
-  {
-    dates: 'Feb 2026 – Present',
-    title: 'Software Developer',
-    company: 'SurePass Technologies',
-    points: [
-      'Built the Contract Lifecycle Management backend for the SureSign eSign product: multi-party negotiation rounds over immutable document versions, approval gates, deadlines with reminders, and magic-link sessions for external parties.',
-      'Ran the contract lifecycle as Temporal workflows with idempotent steps, so a retried or crashed step never sends a duplicate email or applies a change twice.',
-      'Integrated KYC liveness and face-match checks into every signer path of the Aadhaar eSign flow, and hardened the real-time editing service against oversized and forged messages.',
-    ],
-    tech: ['Python', 'FastAPI', 'MongoDB', 'Temporal', 'WebSockets', 'AWS S3'],
-  },
-  {
-    dates: 'Jul – Aug 2025',
-    title: 'Data Analyst Intern',
-    company: 'NEC Corporation India',
-    points: [
-      'Built a data pipeline over real-time telemetry from tracked shipping containers, used for Central Warehousing Corporation route visibility and performance reporting.',
-    ],
-    tech: ['Python'],
-  },
-  {
-    dates: 'Jun – Jul 2024',
-    title: 'Web Developer Intern',
-    company: 'Department for Promotion of Industry and Internal Trade',
-    points: [
-      'Built Laravel backend features for the Government of India’s Jan Vishwas portal, and integrated and tested its REST APIs with the React frontend.',
-    ],
-    tech: ['Laravel', 'PHP', 'React'],
-  },
-]
+}
 
 export const projects = [
   {
     name: 'ByteSafe',
     description:
-      'A file vault that never stores the same file twice. Files are identified by their SHA-256 hash, so identical uploads share one copy across every account; each file is private, shared with a person, or public by link.',
+      'File storage with content-addressed deduplication: identical uploads are stored once across all accounts. Supports private files, per-user sharing and public links.',
     highlights: [
-      'Two uploads of the same new file at the same instant are settled by one Postgres upsert, with reference counting',
-      'Single-use rotating refresh tokens: replaying a used one revokes the whole sign-in',
-      'Over 40 API tests against a real Postgres; rate limits verified on the live proxy chain',
+      'Race-safe deduplication with one Postgres upsert and reference counting',
+      'Rotating single-use refresh tokens with reuse detection',
+      '40+ integration tests against a real Postgres database',
     ],
     demo: 'https://bytesafe.vercel.app',
     source: 'https://github.com/punyajain312/ByteSafe',
@@ -106,11 +62,11 @@ export const projects = [
   {
     name: 'DocQA',
     description:
-      'Ask questions of PDFs and get answers drawn only from them, with the supporting sentence highlighted on its page, or a plain answer that the documents don’t cover it.',
+      'Question answering over PDFs. Answers cite the source page, and questions the documents don’t cover are refused.',
     highlights: [
-      'Chose the reranker by testing four: first-result accuracy on reworded questions went from 67% to 94%',
-      'On a 53-question test set, 45 of 45 answered with the right page cited, 8 of 8 unanswerable refused',
-      'Fits a free 512 MB server; CI runs the container at that limit and caught an out-of-memory crash before release',
+      'Raised top-1 retrieval accuracy from 67% to 94% with a reranker chosen by benchmark',
+      '45/45 answerable questions cited correctly; 8/8 unanswerable refused',
+      'Runs in 512 MB of memory; CI tests the container at that limit',
     ],
     demo: 'https://rag-docqa-3avp.onrender.com',
     source: 'https://github.com/punyajain312/RAG_DocsQA',
@@ -119,22 +75,55 @@ export const projects = [
   {
     name: 'DataDo.me',
     description:
-      'Finalist and domain best project at the Yantra VIT Central Hackathon 2025: an automated data-cleaning pipeline with KNN imputation for missing values, DBSCAN for outliers, and duplicate removal.',
+      'Automated data cleaning: KNN imputation, DBSCAN outlier detection and deduplication. Finalist and domain winner at Yantra Central Hackathon 2025.',
     source: 'https://github.com/punyajain312/DataDome',
     tech: ['Python', 'scikit-learn'],
   },
   {
     name: 'Radlands',
-    description:
-      'The Radlands card game as a web app: a turn-based rules engine behind a REST API, with JWT sessions and Google sign-in.',
+    description: 'Web version of the Radlands card game: a turn-based rules engine behind a REST API, with JWT auth and Google sign-in.',
     source: 'https://github.com/punyajain312/Radlands',
     tech: ['Python', 'FastAPI', 'PostgreSQL'],
   },
 ]
 
+export const experience = [
+  {
+    dates: 'Feb 2026 – Present',
+    title: 'Software Developer, Backend',
+    company: 'SurePass Technologies',
+    points: [
+      'Built Superflow, a no-code workflow builder now running 500+ live payment pipelines.',
+      'Built the contract lifecycle backend for SureSign: multi-party negotiation on versioned documents, approval gates and deadline reminders.',
+      'Ran contract workflows on Temporal with idempotent steps, so a retry never sends an email or applies a change twice.',
+      'Integrated liveness and face-match KYC checks into every Aadhaar eSign flow.',
+    ],
+    tech: ['Python', 'FastAPI', 'MongoDB', 'Temporal', 'WebSockets', 'AWS S3'],
+  },
+  {
+    dates: 'Jul – Aug 2025',
+    title: 'Data Analyst Intern',
+    company: 'NEC Corporation India',
+    points: ['Built a real-time telemetry pipeline for 300+ shipping containers, used in Central Warehousing Corporation reporting.'],
+    tech: ['Python'],
+  },
+  {
+    dates: 'Jun – Jul 2024',
+    title: 'Web Developer Intern',
+    company: 'DPIIT, Government of India',
+    points: ['Integrated 12+ REST APIs and built Laravel backend features for the Jan Vishwas portal.'],
+    tech: ['Laravel', 'PHP', 'React'],
+  },
+]
+
 export const education = {
   school: 'Vellore Institute of Technology',
-  degree: 'B.Tech in Computer Science and Engineering',
+  degree: 'B.Tech, Computer Science and Engineering',
   dates: '2022 – 2026',
-  note: 'CGPA 8.73. Also: 250+ problems solved on LeetCode.',
+  note: 'CGPA 8.73',
+}
+
+export const contact = {
+  title: 'Contact',
+  text: 'Email is the fastest way to reach me.',
 }
