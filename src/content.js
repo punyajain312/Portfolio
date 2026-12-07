@@ -25,14 +25,16 @@ export const phrases = [
   'APIs that fail safely and predictably',
 ]
 
-// Counted up when they scroll into view. Short labels, real numbers:
-// experience includes the two internships (about 14 months in all); tests are
-// ByteSafe's 40 API tests plus DocQA's 99; LeetCode as of Dec 2026.
+// Counted up when they scroll into view. The standard portfolio set, all
+// true: experience counts the two internships (about 14 months in all);
+// projects are the 8 project repos on GitHub (ByteSafe, DocQA, DataDome,
+// Radlands, E-Commerce, Gesture Game Controller, URL shortener, VICAS);
+// technologies are the stack list below; LeetCode is 262 as of Dec 2026.
 export const stats = [
-  { value: 1, suffix: '+', label: 'years of experience', source: 'SurePass + 2 internships' },
-  { value: 4, suffix: '', label: 'projects shipped', source: '2 with live demos' },
-  { value: 130, suffix: '+', label: 'automated tests', source: 'across my projects' },
-  { value: 262, suffix: '', label: 'LeetCode solved', source: '143 medium, 18 hard' },
+  { value: 1, suffix: '+', label: 'Years experience' },
+  { value: 8, suffix: '', label: 'Projects built' },
+  { value: 15, suffix: '+', label: 'Technologies' },
+  { value: 250, suffix: '+', label: 'DSA problems solved' },
 ]
 
 export const stack = [

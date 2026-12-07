@@ -172,19 +172,26 @@ function Hero() {
 }
 
 function Stats() {
+  // One band of big numbers split by hairlines: 2 x 2 on phones, 4 across on wider screens.
   return (
     <section aria-label="In numbers" className="mx-auto max-w-6xl px-5 md:px-8">
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-        {stats.map((s, i) => (
-          <Reveal as="li" key={s.label} delay={i * 0.08} className="glass rounded-2xl p-5 md:p-6">
-            <p className="font-display text-3xl font-semibold text-gradient md:text-4xl">
-              <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
-            </p>
-            <p className="mt-1 text-sm text-text">{s.label}</p>
-            <p className="mt-0.5 text-xs text-faint">{s.source}</p>
-          </Reveal>
-        ))}
-      </ul>
+      <Reveal>
+        <ul className="grid grid-cols-2 border-y border-line md:grid-cols-4">
+          {stats.map((s, i) => (
+            <li
+              key={s.label}
+              className={`px-4 py-8 text-center md:py-10 ${i % 2 === 0 ? 'border-r border-line' : ''} ${
+                i < 2 ? 'border-b border-line md:border-b-0' : ''
+              } ${i === 1 ? 'md:border-r' : ''}`}
+            >
+              <p className="font-display text-4xl font-semibold tracking-tight text-gradient md:text-6xl">
+                <CountUp value={s.value} suffix={s.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-muted md:text-base">{s.label}</p>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   )
 }
