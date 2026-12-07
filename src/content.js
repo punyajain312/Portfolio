@@ -14,15 +14,25 @@ export const person = {
   ],
 }
 
-// The hero's typing line, after "> building ".
-export const phrases = ['eSign contract workflows on Temporal', 'APIs in Python and Go', 'PDF Q&A with page citations']
+// The hero's typing line, after "> building ". General engineering
+// qualities, each one shown in the work below (refresh-token reuse detection,
+// deduplicated storage, a 512 MB service, idempotent Temporal steps).
+export const phrases = [
+  'secure, replay-proof authentication',
+  'storage that never keeps a byte twice',
+  'lean services with no wasted memory',
+  'workflows that survive retries and crashes',
+  'APIs that fail safely and predictably',
+]
 
-// Counted up when they scroll into view.
+// Counted up when they scroll into view. Short labels, real numbers:
+// experience includes the two internships (about 14 months in all); tests are
+// ByteSafe's 40 API tests plus DocQA's 99; LeetCode as of Dec 2026.
 export const stats = [
-  { value: 500, suffix: '+', label: 'live payment pipelines on Superflow', source: 'SurePass' },
-  { value: 300, suffix: '+', label: 'shipping containers tracked in real time', source: 'NEC' },
-  { value: 12, suffix: '+', label: 'REST APIs integrated', source: 'DPIIT' },
-  { value: 250, suffix: '+', label: 'problems solved', source: 'LeetCode' },
+  { value: 1, suffix: '+', label: 'years of experience', source: 'SurePass + 2 internships' },
+  { value: 4, suffix: '', label: 'projects shipped', source: '2 with live demos' },
+  { value: 130, suffix: '+', label: 'automated tests', source: 'across my projects' },
+  { value: 262, suffix: '', label: 'LeetCode solved', source: '143 medium, 18 hard' },
 ]
 
 export const stack = [
