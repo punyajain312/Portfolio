@@ -104,20 +104,7 @@ function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[42%] -z-10 h-[26rem] w-[min(60rem,95vw)] -translate-x-1/2 -translate-y-1/2">
         <div className="orb glow-hero size-full rounded-full" />
       </div>
-      <motion.p
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={show({ opacity: 1, y: 0 })}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-sm text-muted"
-      >
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-        </span>
-        Currently at SurePass Technologies
-      </motion.p>
-
-      <h1 className="mt-7 font-display text-[clamp(3.2rem,10vw,8rem)] font-semibold leading-[0.95] tracking-tight">
+      <h1 className="font-display text-[clamp(3.2rem,10vw,8rem)] font-semibold leading-[0.95] tracking-tight">
         <WordsIn text={person.name} className="text-gradient" delay={0.1} play={ready} />
       </h1>
       <motion.p
