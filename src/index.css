@@ -1,6 +1,15 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/sora';
 @import '@fontsource-variable/jetbrains-mono';
+
+/* Sora, Latin only: served from public/ so index.html can preload it. The
+   name in the hero waits for it, so it never swaps font mid-animation. */
+@font-face {
+  font-family: 'Sora Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/sora-latin.woff2') format('woff2-variations');
+}
 
 @tailwind base;
 @tailwind components;

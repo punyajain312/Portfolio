@@ -2,7 +2,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
 import { about, education, experience, person, phrases, projects, stack, stats } from './content.js'
-import { ArrowUpRight, Background, BrandIcon, CountUp, Marquee, Reveal, TiltCard, Typewriter, WordsIn } from './fx.jsx'
+import { ArrowUpRight, Background, BrandIcon, CountUp, Marquee, Reveal, TiltCard, Typewriter, useFontReady, WordsIn } from './fx.jsx'
 
 const NAV = [
   { id: 'about', label: 'About' },
@@ -63,11 +63,10 @@ function Nav() {
   )
 }
 
-function SectionHeading({ label, title, lead }) {
+function SectionHeading({ title, lead }) {
   return (
-    <Reveal className="mb-12 max-w-2xl md:mb-16">
-      <p className="font-mono text-sm text-accent/80">{label}</p>
-      <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-gradient md:text-5xl">{title}</h2>
+    <Reveal className="mb-10 max-w-2xl md:mb-12">
+      <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-gradient md:text-5xl">{title}</h2>
       {lead && <p className="mt-4 text-lg leading-relaxed text-muted">{lead}</p>}
     </Reveal>
   )
@@ -96,6 +95,9 @@ function Socials({ size = 'size-5' }) {
 
 function Hero() {
   const reduce = useReducedMotion()
+  // The whole opening sequence starts when the heading font is ready.
+  const ready = useFontReady('600 100px "Sora Variable"')
+  const show = (to) => (reduce || ready ? to : undefined)
   return (
     <section id="top" className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-5 pb-20 pt-32 text-center md:px-8">
       {/* The drift animation sets transform, so centring lives on a wrapper. */}
@@ -104,8 +106,8 @@ function Hero() {
       </div>
       <motion.p
         initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        animate={show({ opacity: 1, y: 0 })}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-sm text-muted"
       >
         <span className="relative flex size-2">
@@ -116,21 +118,21 @@ function Hero() {
       </motion.p>
 
       <h1 className="mt-7 font-display text-[clamp(3.2rem,10vw,8rem)] font-semibold leading-[0.95] tracking-tight">
-        <WordsIn text={person.name} className="text-gradient" delay={0.1} />
+        <WordsIn text={person.name} className="text-gradient" delay={0.1} play={ready} />
       </h1>
       <motion.p
-        initial={reduce ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
+        initial={reduce ? false : { opacity: 0, y: 16 }}
+        animate={show({ opacity: 1, y: 0 })}
+        transition={{ duration: 1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="mt-4 font-display text-2xl font-medium md:text-4xl"
       >
         <span className="text-accent-gradient">{person.role}</span>
       </motion.p>
 
       <motion.p
-        initial={reduce ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.75 }}
+        initial={reduce ? false : { opacity: 0, y: 16 }}
+        animate={show({ opacity: 1, y: 0 })}
+        transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mt-6 min-h-[3.5em] max-w-2xl font-mono text-base text-muted md:min-h-0 md:text-lg"
       >
         <span className="text-accent">&gt;</span> building systems that <Typewriter phrases={phrases} />
@@ -138,8 +140,8 @@ function Hero() {
 
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.95 }}
+        animate={show({ opacity: 1, y: 0 })}
+        transition={{ duration: 1, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
         className="mt-10 flex flex-wrap items-center justify-center gap-4"
       >
         <a href="#projects" className="btn-glow rounded-full px-7 py-3.5 font-medium">
@@ -188,8 +190,8 @@ function Stats() {
 
 function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-28 md:px-8 md:py-36">
-      <SectionHeading label="// about" title="Backend work where correctness matters." />
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
+      <SectionHeading title="Backend work where correctness matters." />
       <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
         <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
           {about.map((parts, i) => (
@@ -207,18 +209,18 @@ function About() {
           ))}
         </Reveal>
         <Reveal delay={0.15} className="glass h-fit rounded-2xl p-6">
-          <p className="font-mono text-sm text-accent/80">now</p>
+          <p className="text-sm font-medium text-accent">Now</p>
           <p className="mt-2 font-display text-xl font-semibold">Software Developer, SurePass</p>
           <p className="mt-2 leading-relaxed text-muted">
             Contract lifecycle on Temporal, real-time editing over WebSockets, and liveness and face-match checks in the Aadhaar
             eSign flow.
           </p>
           <div className="my-5 h-px bg-line" />
-          <p className="font-mono text-sm text-accent/80">outside work</p>
+          <p className="text-sm font-medium text-accent">Outside work</p>
           <p className="mt-2 leading-relaxed text-muted">Go, Postgres, and measuring things before trusting them.</p>
         </Reveal>
       </div>
-      <Reveal delay={0.1} className="mt-14">
+      <Reveal delay={0.1} className="mt-12">
         <Marquee items={stack} />
       </Reveal>
     </section>
@@ -272,9 +274,8 @@ function ProjectCard({ project, index }) {
 
 function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-28 md:px-8 md:py-36">
+    <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
       <SectionHeading
-        label="// projects"
         title="Things I’ve built."
         lead="Two are live, and every highlight below is backed by a test or a measurement in the project’s README."
       />
@@ -298,8 +299,8 @@ function Experience() {
   ]
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-28 md:px-8 md:py-36">
-      <SectionHeading label="// experience" title="Where I’ve worked." />
+    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
+      <SectionHeading title="Where I’ve worked." />
       <div ref={ref} className="relative">
         <div className="absolute bottom-2 left-[7px] top-2 w-px bg-line md:left-[11.5rem]" aria-hidden="true" />
         <motion.div
@@ -343,15 +344,14 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-24 pt-10 md:px-8 md:pb-32">
+    <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 pt-6 md:px-8 md:pb-28">
       <Reveal>
         <TiltCard className="relative overflow-hidden px-6 py-16 text-center md:px-16 md:py-24">
           <div
             aria-hidden="true"
             className="absolute -top-40 left-1/2 -z-10 size-[34rem] -translate-x-1/2 glow-contact rounded-full"
           />
-          <p className="font-mono text-sm text-accent/80">// contact</p>
-          <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-gradient md:text-6xl">
+          <h2 className="mx-auto max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-gradient md:text-6xl">
             Let’s build something reliable.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">

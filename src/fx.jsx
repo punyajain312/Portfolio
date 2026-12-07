@@ -51,23 +51,53 @@ export function Reveal({ children, delay = 0, y = 24, className = '', as = 'div'
   )
 }
 
-/** Words that rise in one after another. */
-export function WordsIn({ text, className = '', delay = 0 }) {
+/**
+ * True once the given font has loaded, or after `timeout` ms at the latest.
+ * The hero waits for it, so its text never swaps font mid-animation.
+ */
+export function useFontReady(font, timeout = 1200) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    let done = false
+    const finish = () => {
+      if (!done) {
+        done = true
+        setReady(true)
+      }
+    }
+    if (!document.fonts?.load) {
+      finish()
+      return undefined
+    }
+    document.fonts.load(font).then(finish, finish)
+    const timer = setTimeout(finish, timeout)
+    return () => clearTimeout(timer)
+  }, [font, timeout])
+  return ready
+}
+
+/**
+ * Words that rise and fade in one after another, once `play` is true.
+ * Each word is its own layer with its own gradient, so the browser only
+ * moves and fades finished layers; nothing is clipped or repainted per frame.
+ */
+export function WordsIn({ text, className = '', delay = 0, play = true }) {
   const reduce = useReducedMotion()
+  const words = text.split(' ')
   return (
-    <span className={className} aria-label={text}>
-      {text.split(' ').map((word, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={reduce ? false : { y: '110%', opacity: 0 }}
-            animate={{ y: '0%', opacity: 1 }}
-            transition={{ duration: 0.9, delay: delay + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {word}
-            {i < text.split(' ').length - 1 ? ' ' : ''}
-          </motion.span>
-        </span>
+    <span aria-label={text} className="inline-block">
+      {words.map((word, i) => (
+        <motion.span
+          key={i}
+          aria-hidden="true"
+          className={`inline-block will-change-transform ${className}`}
+          style={{ marginRight: i < words.length - 1 ? '0.24em' : 0 }}
+          initial={reduce ? false : { opacity: 0, y: 40, scale: 0.96 }}
+          animate={reduce || play ? { opacity: 1, y: 0, scale: 1 } : undefined}
+          transition={{ duration: 1.2, delay: delay + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {word}
+        </motion.span>
       ))}
     </span>
   )
