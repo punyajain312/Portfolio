@@ -29,11 +29,11 @@ export const phrases = [
 // true: experience counts the two internships (about 14 months in all);
 // projects are the 8 project repos on GitHub (ByteSafe, DocQA, DataDome,
 // Radlands, E-Commerce, Gesture Game Controller, URL shortener, VICAS);
-// technologies are the stack list below; LeetCode is 262 as of Dec 2026.
+// 500+ pipelines run on Superflow (resume); LeetCode is 262 as of Dec 2026.
 export const stats = [
   { value: 1, suffix: '+', label: 'Years experience' },
+  { value: 500, suffix: '+', label: 'Live payment pipelines' },
   { value: 8, suffix: '', label: 'Projects built' },
-  { value: 15, suffix: '+', label: 'Technologies' },
   { value: 250, suffix: '+', label: 'DSA problems solved' },
 ]
 
@@ -105,10 +105,10 @@ export const experience = [
     title: 'Software Developer, Backend',
     company: 'SurePass Technologies',
     points: [
+      'Work on SureSign, SurePass\u2019s eSign platform where businesses draft, negotiate and sign legally binding contracts with Aadhaar eSign.',
+      'Built the contract lifecycle module end to end on Temporal workflows that are safe to retry after any failure.',
       'Built Superflow, a no-code workflow builder now running 500+ live payment pipelines.',
-      'Built the contract lifecycle backend for SureSign: multi-party negotiation on versioned documents, approval gates and deadline reminders.',
-      'Ran contract workflows on Temporal with idempotent steps, so a retry never sends an email or applies a change twice.',
-      'Integrated liveness and face-match KYC checks into every Aadhaar eSign flow.',
+      'Made the real-time collaborative contract editor production-ready, and secured signing with KYC liveness and face-match checks.',
     ],
     tech: ['Python', 'FastAPI', 'MongoDB', 'Temporal', 'WebSockets', 'AWS S3'],
   },

@@ -359,47 +359,6 @@ function Contact() {
   )
 }
 
-// Temporary: lets the four candidate themes be compared on the live page.
-// Remove once one is chosen, and set it as the default in index.css.
-const THEMES = [
-  { id: 'silver', label: 'Silver', swatch: '#e8e8ec' },
-  { id: 'blue', label: 'Midnight blue', swatch: '#3b82f6' },
-  { id: 'amber', label: 'Amber', swatch: '#fbbf24' },
-  { id: 'emerald', label: 'Emerald', swatch: '#34d399' },
-]
-
-function ThemePicker() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'silver')
-  const choose = (id) => {
-    document.documentElement.dataset.theme = id
-    const url = new URL(location.href)
-    url.searchParams.set('theme', id)
-    history.replaceState(null, '', url)
-    setTheme(id)
-  }
-  return (
-    <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
-      <div role="group" aria-label="Preview a colour theme" className="glass flex items-center gap-1 rounded-full p-1.5 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.9)]">
-        <span className="hidden px-3 text-xs text-muted sm:block">Theme</span>
-        {THEMES.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            aria-pressed={theme === t.id}
-            onClick={() => choose(t.id)}
-            className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors ${
-              theme === t.id ? 'bg-white/10 text-text' : 'text-muted hover:text-text'
-            }`}
-          >
-            <span className="size-3 rounded-full ring-1 ring-white/20" style={{ background: t.swatch }} />
-            <span className="hidden sm:inline">{t.label}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export default function App() {
   return (
     <>
@@ -411,7 +370,6 @@ export default function App() {
       </a>
       <Background />
       <Nav />
-      <ThemePicker />
       <main>
         <Hero />
         <Stats />

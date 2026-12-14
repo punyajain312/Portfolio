@@ -16,117 +16,40 @@
 @tailwind utilities;
 
 /*
-  Themes. Every colour on the page comes from these variables, so a theme
-  is one block. <html data-theme="..."> picks it; silver is the default.
-  --accent and --accent2 are "r g b" triplets so Tailwind can add opacity
-  (text-accent/80); the rest are complete colours.
+  Colours. Every colour on the page comes from these variables: a dark,
+  burnt amber on a warm near-black. --accent and --accent2 are "r g b"
+  triplets so Tailwind can add opacity (text-accent/80); the rest are
+  complete colours.
 */
-:root,
-[data-theme='silver'] {
+:root {
   color-scheme: dark;
-  --bg: #08080a;
-  --text: #ededef;
-  --muted: #9b9ba3;
-  --faint: #5c5c64;
-  --line: rgb(255 255 255 / 0.08);
-  --glass: rgb(255 255 255 / 0.03);
-  --accent: 232 232 236;
-  --accent2: 140 140 150;
-  --glow-a: rgb(255 255 255 / 0.09);
-  --glow-b: rgb(205 205 225 / 0.06);
-  --glow-c: rgb(255 255 255 / 0.04);
-  --glow-hero: rgb(255 255 255 / 0.10);
-  --glow-hero-2: rgb(255 255 255 / 0.03);
-  --spot: rgb(255 255 255 / 0.022);
-  --edge: rgb(255 255 255 / 0.75);
-  --edge-2: rgb(255 255 255 / 0.15);
-  --btn-bg: #f2f2f3;
-  --btn-text: #0a0a0b;
-  --btn-glow: rgb(255 255 255 / 0.22);
-  --title-to: #8d8d96;
-  --role-from: #ffffff;
-  --role-to: #a1a1aa;
-}
-
-[data-theme='blue'] {
-  --bg: #05070d;
-  --text: #e8ecf4;
-  --muted: #8e98ad;
-  --faint: #59627a;
-  --line: rgb(148 163 214 / 0.10);
-  --glass: rgb(148 163 214 / 0.04);
-  --accent: 96 165 250;
-  --accent2: 56 189 248;
-  --glow-a: rgb(37 99 235 / 0.40);
-  --glow-b: rgb(14 165 233 / 0.18);
-  --glow-c: rgb(37 99 235 / 0.12);
-  --glow-hero: rgb(59 130 246 / 0.30);
-  --glow-hero-2: rgb(14 165 233 / 0.10);
-  --spot: rgb(59 130 246 / 0.045);
-  --edge: rgb(96 165 250 / 0.9);
-  --edge-2: rgb(56 189 248 / 0.3);
-  --btn-bg: #3b82f6;
-  --btn-text: #ffffff;
-  --btn-glow: rgb(59 130 246 / 0.6);
-  --title-to: #9fb0cf;
-  --role-from: #93c5fd;
-  --role-to: #38bdf8;
-}
-
-[data-theme='amber'] {
-  --bg: #0b0907;
-  --text: #f3eee7;
-  --muted: #a39a8e;
-  --faint: #6b6359;
-  --line: rgb(255 230 200 / 0.08);
-  --glass: rgb(255 230 200 / 0.03);
-  --accent: 251 191 36;
-  --accent2: 245 158 11;
-  --glow-a: rgb(245 158 11 / 0.24);
-  --glow-b: rgb(234 88 12 / 0.13);
-  --glow-c: rgb(245 158 11 / 0.08);
-  --glow-hero: rgb(245 158 11 / 0.20);
-  --glow-hero-2: rgb(234 88 12 / 0.08);
-  --spot: rgb(245 158 11 / 0.03);
-  --edge: rgb(251 191 36 / 0.85);
-  --edge-2: rgb(234 88 12 / 0.3);
-  --btn-bg: #fbbf24;
-  --btn-text: #1a1206;
-  --btn-glow: rgb(245 158 11 / 0.45);
-  --title-to: #b8ab98;
-  --role-from: #fcd34d;
-  --role-to: #f59e0b;
-}
-
-[data-theme='emerald'] {
-  --bg: #050a08;
-  --text: #e6efea;
-  --muted: #8ea39a;
-  --faint: #58695f;
-  --line: rgb(180 255 220 / 0.08);
-  --glass: rgb(180 255 220 / 0.03);
-  --accent: 52 211 153;
-  --accent2: 45 212 191;
-  --glow-a: rgb(16 185 129 / 0.24);
-  --glow-b: rgb(20 184 166 / 0.13);
-  --glow-c: rgb(16 185 129 / 0.08);
-  --glow-hero: rgb(16 185 129 / 0.20);
-  --glow-hero-2: rgb(20 184 166 / 0.08);
-  --spot: rgb(16 185 129 / 0.03);
-  --edge: rgb(52 211 153 / 0.85);
-  --edge-2: rgb(45 212 191 / 0.3);
-  --btn-bg: #34d399;
-  --btn-text: #04130d;
-  --btn-glow: rgb(16 185 129 / 0.45);
-  --title-to: #9fb8ad;
-  --role-from: #6ee7b7;
-  --role-to: #2dd4bf;
+  --bg: #0a0805;
+  --text: #f2ece4;
+  --muted: #a3998c;
+  --faint: #6a6156;
+  --line: rgb(255 220 180 / 0.08);
+  --glass: rgb(255 220 180 / 0.03);
+  --accent: 224 140 26;
+  --accent2: 194 100 18;
+  --glow-a: rgb(217 119 6 / 0.22);
+  --glow-b: rgb(180 83 9 / 0.13);
+  --glow-c: rgb(217 119 6 / 0.07);
+  --glow-hero: rgb(217 119 6 / 0.18);
+  --glow-hero-2: rgb(180 83 9 / 0.08);
+  --spot: rgb(217 119 6 / 0.03);
+  --edge: rgb(224 140 26 / 0.85);
+  --edge-2: rgb(194 100 18 / 0.3);
+  --btn-bg: #e08c1a;
+  --btn-text: #170e03;
+  --btn-glow: rgb(217 119 6 / 0.42);
+  --title-to: #b3a491;
+  --role-from: #f0a83a;
+  --role-to: #c8650f;
 }
 
 html {
   scroll-behavior: smooth;
   background: var(--bg);
-  transition: background-color 0.4s;
 }
 
 @media (prefers-reduced-motion: reduce) {
